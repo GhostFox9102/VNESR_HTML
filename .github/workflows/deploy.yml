@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy (GitHub Pages + Cloudflare Pages)
 
 on:
   push:
@@ -20,6 +20,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,3 +34,11 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+      # 未配置 CLOUDFLARE_API_TOKEN 时自动跳过，不影响 GitHub Pages
+      - name: Deploy to Cloudflare Pages
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 24a623a22334206e4f73ff6967ad68d6
+          command: pages deploy dist --project-name=vnesr-html --branch=main --commit-dirty=true
