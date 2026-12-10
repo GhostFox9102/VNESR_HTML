@@ -8,6 +8,16 @@
 
 `VNESR_HTML` 是 [VNES_CP](https://github.com/GhostFox9102/VNES_CP) 虚拟复古主机的**纯网页端播放器**：剥离了桌面工作台的全部开发/调试功能（MCP Server、开发工作台、HexGenEditor、芯片音乐编辑器），只保留「插入卡带 → 开玩」的核心体验，可直接静态托管于 **GitHub Pages** 或 **Cloudflare Pages**，无需任何后端。
 
+## 在线体验
+
+| 站点 | 地址 | 说明 |
+| --- | --- | --- |
+| **主站（Cloudflare Pages）** | https://vnesr.ghostfoxdev.top/ | 自定义子域名，全球 CDN 加速 |
+| 镜像（Cloudflare Pages） | https://vnesr-html.pages.dev/ | pages.dev 默认域名 |
+| 镜像（GitHub Pages） | https://ghostfox9102.github.io/VNESR_HTML/ | GitHub Actions 自动部署 |
+
+三个站点内容保持同步，打开即有《霓虹避弹 · Neon Dodge》示范卡带可试玩，支持键盘 / 手柄 / 触屏虚拟手柄操作。
+
 ## 项目生态
 
 | 项目 | 说明 |
@@ -88,6 +98,14 @@ jobs:
 ```
 
 ### Cloudflare Pages
+
+当前生产站点 https://vnesr.ghostfoxdev.top/ 由 GitHub Actions 统一部署（见上方工作流），步骤要点：
+
+- 仓库 Secret `CLOUDFLARE_API_TOKEN`：自定义令牌，权限 **Account → Cloudflare Pages → Edit**
+- `wrangler pages deploy dist --project-name=vnesr-html`（项目名 `vnesr-html`）
+- 自定义域名 `vnesr.ghostfoxdev.top`：Pages 项目绑定该域名，并在 DNS 添加 CNAME 记录 `vnesr → vnesr-html.pages.dev`（开启代理）
+
+若想改用 Cloudflare 控制台的 Git 集成方案：
 
 - **Build command**：`npm run build`
 - **Build output directory**：`dist`
