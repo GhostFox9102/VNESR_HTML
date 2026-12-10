@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>VNESR Web — Virtual NES &amp; Cards Player</title>
+  <style>
+    @font-face {
+      font-family: 'VNESPixel';
+      src: url('./assets/fonts/fusion-pixel-12px.woff2') format('woff2');
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand">VNESR</span>
+      <span class="ver-tag">v0.2.0_alpha</span>
+      <span id="game-title" class="game-title">未插入卡带</span>
+      <span id="extra-badge" class="extra-badge"></span>
+    </div>
+    <div class="actions">
+      <label class="btn btn-accent">
+        插入卡带
+        <input id="card-input" type="file" accept=".card,.extracard,.zip,.extracard.zip" multiple />
+      </label>
+      <button id="btn-pause" class="btn" disabled>暂停</button>
+      <button id="btn-restart" class="btn" disabled>重启</button>
+      <button id="btn-controls" class="btn">按键</button>
+      <button id="btn-eject" class="btn" disabled>弹出</button>
+      <button id="btn-fullscreen" class="btn">全屏</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="game-canvas"></canvas>
+
+    <section id="drop-hint" class="welcome-panel">
+      <div class="welcome-badge">PURE WEB PLAYER</div>
+      <h1 class="welcome-title">Virtual NES &amp; Cards</h1>
+      <p class="welcome-desc">
+        将 <code>.card</code> 卡带（可同时附带 <code>.extracard</code> 扩展包）拖入窗口，或点击右上角「插入卡带」立即开玩。
+      </p>
+
+      <div class="demo-card">
+        <div class="demo-info">
+          <div class="demo-name">霓虹弹幕 · Neon Dodge</div>
+          <div class="demo-sub">官方示范卡带 · 经典避弹生存 × CRT 扫描线 × 本地最高分存档</div>
+          <label class="dlc-toggle">
+            <input id="chk-demo-dlc" type="checkbox" checked />
+            <span>同时挂载「追踪导弹 DLC」扩展包（.extracard）</span>
+          </label>
+        </div>
+        <button id="btn-play-demo" class="btn btn-accent btn-lg">立即试玩</button>
+      </div>
+
+      <div class="key-hints">
+        <span><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</span>
+        <span><kbd>Z</kbd> / <kbd>J</kbd> / <kbd>Space</kbd> A 键</span>
+        <span><kbd>X</kbd> / <kbd>K</kbd> B 键</span>
+        <span><kbd>Enter</kbd> 开始</span>
+      </div>
+    </section>
+
+    <div id="drag-overlay" class="drag-overlay">松开鼠标即可插入卡带</div>
+  </main>
+
+  <!-- 按键设置弹窗 -->
+  <div id="controls-modal" class="modal-mask">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>手柄按键映射（P1）</span>
+        <button id="btn-reset-keys" class="btn btn-sm">恢复默认</button>
+      </div>
+      <p class="modal-tip">点击任意按键槽位后按下键盘按键即可重新绑定（支持手柄即插即用）。</p>
+      <div id="keybind-grid" class="keybind-grid"></div>
+      <div class="modal-footer">
+        <button id="btn-controls-close" class="btn btn-accent">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 玩家友好报错弹窗 -->
+  <div id="err-modal" class="modal-mask">
+    <div class="modal-box">
+      <div class="modal-header err-title">无法运行该卡带</div>
+      <div id="err-msg" class="error-text"></div>
+      <div class="modal-footer">
+        <button id="btn-err-close" class="btn btn-accent">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

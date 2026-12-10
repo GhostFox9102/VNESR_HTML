@@ -1,0 +1,21 @@
+{
+  "name": "vnesr-html",
+  "version": "0.2.0-alpha",
+  "license": "AGPL-3.0-only",
+  "author": "GhostFox9102",
+  "description": "Virtual NES Runner (Web) — 纯网页端 .card 游戏卡带播放器（无开发功能，适配 GitHub Pages / Cloudflare Pages）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@dimforge/rapier2d-compat": "^0.21.0",
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}
